@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Panel seguro de administración de empleados MyID Admin">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>MyID Admin</title>
+</head>
+<body>
+  <main id="app" class="shell">
+    <section id="setup-warning" class="notice hidden"></section>
+    <section id="auth-view" class="auth-layout">
+      <div class="brand-panel"><div class="brand-mark">M</div><p class="eyebrow">CONTROL Y GESTIÓN</p><h1>MyID Admin</h1><p class="muted">Administración de personal en un solo lugar.</p></div>
+      <div class="auth-card">
+        <div class="tabs"><button class="tab active" data-auth="password">Contraseña</button><button class="tab" data-auth="otp">Código por correo</button></div>
+        <form id="password-form">
+          <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="username" required>
+          <label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+          <button class="primary full" type="submit">Iniciar sesión</button>
+          <button class="link-button" id="reset-password" type="button">Olvidé mi contraseña</button>
+        </form>
+        <form id="otp-form" class="hidden">
+          <label for="otp-email">Correo electrónico</label><input id="otp-email" type="email" required>
+          <button class="primary full" type="submit">Enviar código de acceso</button>
+          <p class="hint">Te enviaremos un enlace/código de acceso seguro a tu correo.</p>
+        </form>
+        <p id="auth-message" class="message" role="status"></p>
+      </div>
+    </section>
+    <section id="dashboard-view" class="hidden">
+      <header class="topbar"><div class="brand-inline"><span class="brand-mark small">M</span><strong>MyID Admin</strong></div><div class="top-actions"><span id="admin-email" class="muted"></span><button id="signout" class="secondary">Cerrar sesión</button></div></header>
+      <div class="page-heading"><div><p class="eyebrow">ESPACIO DE TRABAJO</p><h1>Panel de administración</h1><p class="muted">Datos en tiempo real de tu organización.</p></div><button id="add-employee" class="primary">＋ Añadir empleado</button></div>
+      <section class="metrics">
+        <article class="metric"><span>Total de empleados</span><strong id="total-count">—</strong></article>
+        <article class="metric"><span>Activos</span><strong id="active-count">—</strong></article>
+        <article class="metric"><span>Restringidos</span><strong id="restricted-count">—</strong></article>
+      </section>
+      <section class="panel"><div class="panel-heading"><div><h2>Empleados</h2><p class="muted">Registros guardados en tu base de datos.</p></div><input id="search" class="search" type="search" placeholder="Buscar empleado…" aria-label="Buscar empleado"></div>
+        <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Usuario</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="employee-rows"><tr><td colspan="5" class="empty">Conectando con la base de datos…</td></tr></tbody></table></div>
+      </section>
+      <p id="app-message" class="message" role="status"></p>
+    </section>
+  </main>
+  <dialog id="employee-dialog"><form id="employee-form" method="dialog"><div class="dialog-head"><h2 id="dialog-title">Añadir empleado</h2><button type="button" class="icon-button" id="close-dialog" aria-label="Cerrar">×</button></div><input id="employee-id" type="hidden"><label for="employee-name">Nombre completo</label><input id="employee-name" required maxlength="120"><label for="employee-email">Correo electrónico</label><input id="employee-email" type="email" required maxlength="254"><label for="employee-username">Nombre de usuario</label><input id="employee-username" required minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]+"><label for="employee-status">Estado</label><select id="employee-status"><option value="active">Activo</option><option value="restricted">Restringido</option></select><div class="dialog-actions"><button type="button" class="secondary" id="cancel-dialog">Cancelar</button><button class="primary" type="submit">Guardar empleado</button></div></form></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
